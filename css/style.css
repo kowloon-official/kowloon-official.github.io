@@ -519,6 +519,41 @@ img { max-width: 100%; display: block; }
   transform: translateY(-50%) rotate(180deg);
 }
 
+/* 「はじめての方へ」と同じ: マウスを乗せると行が少し浮き、見出しの下辺に水色→青のラインが左から伸びて、大会名が青くなる。離すと元に戻る */
+.champion-row {
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.champion-row:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.champion-row-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--blue));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.champion-row-header:hover::before {
+  transform: scaleX(1);
+}
+
+.champion-row-name {
+  transition: color 0.2s;
+}
+
+.champion-row-header:hover .champion-row-name {
+  color: var(--blue);
+}
+
 .champion-row-main {
   display: flex;
   flex-direction: column;

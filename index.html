@@ -173,7 +173,7 @@
   const prev = tournaments[0];
   if (prev) {
     const prevThumb = prev.cover
-      ? `<img src="${prev.cover}" alt="${prev.name}">`
+      ? `<img src="${prev.cover}" alt="${prev.name}"${prev.coverPosition ? ` style="object-position: ${prev.coverPosition};"` : ""}>`
       : `写真準備中`;
     document.getElementById("prev-event-card").innerHTML = `
       <div class="next-event-name">${prev.name}</div>

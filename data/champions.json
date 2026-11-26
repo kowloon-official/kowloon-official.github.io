@@ -1,4 +1,76 @@
 {
+  "with-6": {
+    "champion": "ZETA | あcola",
+    "runnerUp": "FENNEL | Miya",
+    "eventName": "11/15 KOWLOONxUMEKI",
+    "numEntrants": 64,
+    "matches": [
+      {
+        "round": "Winners Semi-Final",
+        "label": "WSF",
+        "champScore": 3,
+        "oppScore": 1,
+        "opponent": "DPS | SHOOさん",
+        "won": true
+      },
+      {
+        "round": "Winners Final",
+        "label": "WF",
+        "champScore": 3,
+        "oppScore": 2,
+        "opponent": "FENNEL | Miya",
+        "won": true
+      },
+      {
+        "round": "Grand Final",
+        "label": "GF",
+        "champScore": 3,
+        "oppScore": 2,
+        "opponent": "FENNEL | Miya",
+        "won": true
+      }
+    ]
+  },
+  "with-1750": {
+    "champion": "けいt",
+    "runnerUp": "まいやん",
+    "eventName": "11/14 KOWLOONxUMEKI1750",
+    "numEntrants": 23,
+    "matches": [
+      {
+        "round": "Winners Semi-Final",
+        "label": "WSF",
+        "champScore": 2,
+        "oppScore": 0,
+        "opponent": "まいやん",
+        "won": true
+      },
+      {
+        "round": "Winners Final",
+        "label": "WF",
+        "champScore": 3,
+        "oppScore": 0,
+        "opponent": "たに",
+        "won": true
+      },
+      {
+        "round": "Grand Final",
+        "label": "GF",
+        "champScore": 0,
+        "oppScore": 3,
+        "opponent": "まいやん",
+        "won": false
+      },
+      {
+        "round": "Grand Final Reset",
+        "label": "TF",
+        "champScore": 3,
+        "oppScore": 2,
+        "opponent": "まいやん",
+        "won": true
+      }
+    ]
+  },
   "kowloon-18-5": {
     "champion": "ロッキー",
     "runnerUp": "DPS | SHOOさん",

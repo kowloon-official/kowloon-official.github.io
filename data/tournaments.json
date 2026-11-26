@@ -1,5 +1,31 @@
 [
   {
+    "id": 966828,
+    "name": "九龍withうめき 一般の部",
+    "slug": "with-6",
+    "date": "2026-11-15",
+    "attendees": 67,
+    "startggUrl": "https://www.start.gg/tournament/with-6",
+    "cover": "https://pub-7e99411def204e63a9d4bff53a7efada.r2.dev/events/with-6/%E3%81%BB%E3%82%8D/full/1-20261115_KOWLOONUMEKI_horo_%20(142).jpg",
+    "coverPosition": "center 20%",
+    "photoManifest": "data/photos/with-6.json",
+    "mainSeries": true,
+    "champion": "ZETA | あcola"
+  },
+  {
+    "id": 967372,
+    "name": "九龍withうめき 1750以下の部",
+    "slug": "with-1750",
+    "date": "2026-11-14",
+    "attendees": 24,
+    "startggUrl": "https://www.start.gg/tournament/with-1750",
+    "cover": null,
+    "photoManifest": null,
+    "mainSeries": true,
+    "noPhotographer": true,
+    "champion": "けいt"
+  },
+  {
     "id": 936065,
     "name": "九龍-KOWLOON-#18.5",
     "slug": "kowloon-18-5",
