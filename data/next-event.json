@@ -1,17 +1,6 @@
 [
   {
     "scheduled": true,
-    "name": "九龍-KOWLOON-#19",
-    "date": "2026-11-28",
-    "dateLabel": "2026年11月28日",
-    "venue": "南近代ビル",
-    "scale": "256人",
-    "registrationUrl": "",
-    "note": "",
-    "banner": "assets/banners/kowloon-19.jpg"
-  },
-  {
-    "scheduled": true,
     "name": "九龍withスマバトFinal",
     "date": "2027-02-20",
     "dateLabel": "2027年2月20日〜21日",
