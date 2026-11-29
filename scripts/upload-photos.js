@@ -12,6 +12,12 @@
 //   R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET, R2_PUBLIC_BASE_URL
 //
 // アップロード後、元フォルダ(--dir)のファイルは消して問題ありません(PCに残す必要はない)。
+//
+// --overwrite yes を付けると、マニフェストにある写真も上げ直す(向きの修正などで使う)。
+// 上げ直した写真はURLに ?v=日時 を付け、ブラウザやCDNに残った古い画像が出ないようにする。
+//
+// 写真の向きはEXIFのOrientationに合わせて回転してから縮小する(.rotate())。
+// これがないと縦向きで撮った写真が横倒しで表示される(2026-11-30 修正)。
 
 require("dotenv").config();
 const fs = require("fs");
@@ -43,7 +49,9 @@ function requireEnv(name) {
 }
 
 async function main() {
-  const { event, dir, photographer } = parseArgs();
+  const { event, dir, photographer, overwrite } = parseArgs();
+  const reupload = overwrite === "yes";
+  const version = Date.now().toString(36);
   if (!event || !dir || !photographer) {
     console.error("使い方: node scripts/upload-photos.js --event <slug> --photographer <名前> --dir <folder>");
     process.exit(1);
@@ -86,17 +94,19 @@ async function main() {
   for (const file of files) {
     const baseName = path.basename(file, path.extname(file));
     const photoId = `${event}-${photographer}-${baseName}`;
-    if (existingIds.has(photoId)) {
+    if (existingIds.has(photoId) && !reupload) {
       console.log(`skip (既にマニフェストにあり): ${file}`);
       continue;
     }
 
     const srcPath = path.join(dir, file);
     const thumbBuf = await sharp(srcPath)
+      .rotate()
       .resize({ width: THUMB_WIDTH, withoutEnlargement: true })
       .jpeg({ quality: JPEG_QUALITY })
       .toBuffer();
     const fullBuf = await sharp(srcPath)
+      .rotate()
       .resize({ width: FULL_WIDTH, withoutEnlargement: true })
       .jpeg({ quality: JPEG_QUALITY })
       .toBuffer();
@@ -110,6 +120,14 @@ async function main() {
     await s3.send(new PutObjectCommand({
       Bucket: bucket, Key: fullKey, Body: fullBuf, ContentType: "image/jpeg"
     }));
+
+    const existing = manifest.photos.find((p) => p.id === photoId);
+    if (existing) {
+      existing.thumb = `${toUrl(thumbKey)}?v=${version}`;
+      existing.full = `${toUrl(fullKey)}?v=${version}`;
+      console.log(`re-uploaded: ${file}`);
+      continue;
+    }
 
     manifest.photos.push({
       id: photoId,
