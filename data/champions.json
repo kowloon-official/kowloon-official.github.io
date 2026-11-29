@@ -1,4 +1,36 @@
 {
+  "kowloon-19": {
+    "champion": "E36 | Hurt",
+    "runnerUp": "にょのknb",
+    "eventName": "KOWLOON_SP",
+    "numEntrants": 256,
+    "matches": [
+      {
+        "round": "Winners Semi-Final",
+        "label": "WSF",
+        "champScore": 3,
+        "oppScore": 1,
+        "opponent": "にょのknb",
+        "won": true
+      },
+      {
+        "round": "Winners Final",
+        "label": "WF",
+        "champScore": 3,
+        "oppScore": 1,
+        "opponent": "ZETA | らる",
+        "won": true
+      },
+      {
+        "round": "Grand Final",
+        "label": "GF",
+        "champScore": 3,
+        "oppScore": 2,
+        "opponent": "にょのknb",
+        "won": true
+      }
+    ]
+  },
   "with-6": {
     "champion": "ZETA | あcola",
     "runnerUp": "FENNEL | Miya",

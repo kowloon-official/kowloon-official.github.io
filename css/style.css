@@ -1357,3 +1357,14 @@ a.thanks-name:hover {
     display: block;
   }
 }
+
+/* 写真の追加予定などのお知らせ（tournaments.json の photoNote） */
+.photo-note {
+  display: inline-block;
+  margin: 4px 0 14px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(0, 144, 201, 0.08);
+  color: var(--blue);
+  font-size: 0.82rem;
+}

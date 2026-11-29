@@ -27,6 +27,7 @@
       <h2 id="event-title">読み込み中...</h2>
     </div>
     <p class="meta" id="event-meta" style="color:var(--muted); margin-top:-10px;"></p>
+    <p class="photo-note" id="photo-note" hidden></p>
     <div class="photographer-filter" id="photographer-filter"></div>
     <div class="photo-grid" id="photo-grid"></div>
     <div class="empty-state" id="empty-state" style="display:none;">
@@ -89,6 +90,12 @@
   document.getElementById("event-title").textContent = event.name;
   document.getElementById("event-meta").textContent =
     `${formatDate(event.date)} ・ 参加${event.attendees}人`;
+  // 写真の追加予定などのお知らせ（tournaments.json の photoNote）
+  if (event.photoNote) {
+    const note = document.getElementById("photo-note");
+    note.textContent = event.photoNote;
+    note.hidden = false;
+  }
 
   const manifest = await loadPhotoManifest(event.photoManifest);
   const grid = document.getElementById("photo-grid");
